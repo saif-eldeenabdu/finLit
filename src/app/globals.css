@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS — "Linear-style" dark-first aesthetic
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* Dark-first defaults */
+    --background: 220 16% 4%;
+    --foreground: 210 20% 95%;
+    --card: 220 14% 7%;
+    --card-foreground: 210 20% 95%;
+    --popover: 220 14% 7%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 152 60% 48%;
+    --primary-foreground: 220 16% 4%;
+    --secondary: 220 12% 12%;
+    --secondary-foreground: 210 15% 75%;
+    --muted: 220 12% 12%;
+    --muted-foreground: 215 10% 48%;
+    --accent: 152 30% 12%;
+    --accent-foreground: 152 50% 65%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 12% 14%;
+    --input: 220 12% 14%;
+    --ring: 152 60% 48%;
+    --radius: 0.75rem;
+  }
+
+  .light {
+    --background: 120 15% 98%;
+    --foreground: 220 16% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 16% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 16% 10%;
+    --primary: 152 60% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 15% 94%;
+    --secondary-foreground: 220 12% 25%;
+    --muted: 150 12% 94%;
+    --muted-foreground: 215 10% 45%;
+    --accent: 152 40% 92%;
+    --accent-foreground: 152 60% 25%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 12% 88%;
+    --input: 150 12% 88%;
+    --ring: 152 60% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  html.light {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COMPONENT CLASSES
+   ═══════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* Glass card — signature glassmorphism */
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-white/[0.06] rounded-xl;
+  }
+
+  .glass-strong {
+    @apply bg-card/80 backdrop-blur-2xl border border-white/[0.08] rounded-xl shadow-xl;
+  }
+
+  /* Gradient primary */
+  .gradient-primary {
+    @apply bg-gradient-to-br from-emerald-500 to-teal-600;
+  }
+
+  /* Hover lift */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:border-primary/20;
+  }
+
+  /* Section label — monospace accent */
+  .section-label {
+    @apply text-xs font-mono font-medium uppercase tracking-[0.2em] text-muted-foreground;
+  }
+
+  /* Pill tabs */
+  .pill-tab {
+    @apply flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200;
+  }
+  .pill-tab-active {
+    @apply bg-primary text-primary-foreground shadow-sm shadow-primary/20;
+  }
+  .pill-tab-inactive {
+    @apply text-muted-foreground hover:text-foreground hover:bg-white/[0.04];
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium font-mono;
+  }
+
+  /* Shimmer */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  /* Dot grid background */
+  .dot-grid {
+    background-image: radial-gradient(circle, hsl(var(--muted-foreground) / 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Bento card */
+  .bento-card {
+    @apply glass hover-glow cursor-pointer overflow-hidden transition-all duration-300;
+  }
+  .bento-card:hover {
+    @apply border-primary/15 bg-card/80;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RANGE INPUT
+   ═══════════════════════════════════════════════════════════ */
+
+input[type="range"] {
+  accent-color: hsl(var(--primary));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KEYFRAMES (supplements tailwind.config.js)
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.1); }
+  50%      { box-shadow: 0 0 40px hsl(var(--primary) / 0.2); }
+}
